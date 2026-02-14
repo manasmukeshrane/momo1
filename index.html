@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap');
+
+        body {
+            background-color: #fff0f5;
+            font-family: 'Quicksand', sans-serif;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff4d85;
+            transition: all 0.5s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- BUTTONS --- */
+        #initial-buttons {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 120px;
+        }
+
+        button {
+            background-color: #ff4d85;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(255, 77, 133, 0.3);
+        }
+
+        #yes-btn {
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        #no-btn {
+            background-color: #e0e0e0;
+            color: #555;
+            z-index: 1;
+            transition: all 0.2s ease-out;
+        }
+
+        .hidden { display: none !important; }
+/* --- SECRET SURPRISES STYLE --- */
+
+.surprise-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.surprise-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Yellow pill buttons */
+.surprise-btn {
+    background: #FFD54F;
+    color: #333;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.surprise-btn:hover {
+    transform: scale(1.05);
+}
+
+
+        
+
+        /* --- MEMORY GRID (POLAROID STYLE) --- */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .memory-grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: #fff;
+            padding: 12px;
+            padding-bottom: 35px;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .card:hover { transform: scale(1.03) rotate(1deg); }
+
+        .card img {
+            max-width: 100%;
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .card p {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            margin-top: 15px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            color: #ff4d85;
+        }
+
+        /* --- THINGS I LOVE GRID --- */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .reason-card {
+            background: #ff4d85;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* --- FLOATING HEARTS --- */
+        .floating-heart {
+            position: fixed;
+            font-size: 1.5rem;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatUp 2.5s ease-in forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5) rotate(30deg); opacity: 0; }
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            border-top: 1px dashed #ffb3c6;
+            padding-top: 20px;
+        }
+/* ---------------- PERFECT OVERLAP ENVELOPE ---------------- */
+
+.envelope-wrapper {
+    margin: 60px 0;
+    display: flex;
+    justify-content: center;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 220px;
+    height: 140px;
+    background: #f86a8a;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    overflow: hidden; /* hides letter before open */
+}
+
+/* Flap */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff8faa;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+/* Letter hidden inside */
+.letter {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%) translateY(100%);
+    width: 200px;
+    background: white;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    color: black;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    line-height: 1.6;
+    z-index: 5; /* higher than envelope */
+    transition: transform 0.9s ease;
+}
+
+/* Open animation */
+.envelope.open {
+    overflow: visible; /* allow letter to come outside */
+}
+
+.envelope.open .flap {
+    transform: rotateX(-170deg);
+}
+
+.envelope.open .letter {
+    transform: translateX(-50%) translateY(-160px);
+}
+    </style>
+</head>
+<body>
+
+    <div class="container" id="proposal-section">
+        <h1 id="main-title">Mugdha, will you be my Valentine? 💖</h1>
+        <p id="main-subtitle">Official invite from your long-distance boyfriend 💌</p>
+        
+        <div id="initial-buttons">
+            <button id="yes-btn" onclick="sayYes()">YES! 💖</button>
+            <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No :(</button>
+        </div>
+
+        <div id="yes-response" class="hidden">
+            <h2>Good choice momo 😉</h2>
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Cute Bears" width="200" style="border-radius:15px;">
+            <h3>Now you're stuck with me forever ∞</h3>
+            <p style="font-size: 0.9em; color: gray;">Wait... do you want to change your mind?</p>
+            <button style="background-color: #e0e0e0; color: #555;" onclick="tooLate()">Actually... No 😈</button>
+        </div>
+
+        <div id="too-late-response" class="hidden">
+            <h2>TOO LATE! 🚨</h2>
+            <p>You already said YES, which means: </p>
+            <ul style="list-style: none; padding: 0; font-weight: bold; color: #ff4d85;">
+                <p>No take-backs allowed ❌ </p>
+                <p>You're legally mine now ✅ </p>
+		<p>Every jhagda from now on = 10 extra kisses when we meet😘 </p>
+                <p>Stuck with your paglu boyfriend FOREVER 🤭</p>
+<li>Deal with it! 😏💕</li>
+            </ul>
+            <button onclick="scrollToNext()">Deal with it ✨</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>A Secret Note For You ❤️</h2>
+<p>Click the envelope to open it...</p>
+
+<div class="envelope-wrapper" onclick="openEnvelope()">
+<div class="envelope" id="env">
+<div class="flap"></div>
+<div class="letter">
+<strong>Dear Mugdha,</strong><br><br>
+Every day with you feels like my favorite memory already.
+No matter the distance, you’re always my home.
+Distance is hard, but you make it worth it.
+I can't wait to see you!
+Thank you for choosing me today and always.<br><br>
+<strong>Love, Your Paglu ♾️</strong>
+</div>
+</div>
+</div>
+</div>
+
+
+    <div class="container" id="dates-section">
+        <h2>Our Go-to things which I love doing</h2>
+        <ul style="list-style: none; padding: 0; text-align: left; max-width: 500px; margin: 0 auto;">
+            <li style="background: #fff9fb; margin: 10px 0; padding: 15px; border-radius: 10px; border-left: 5px solid #ff4d85; font-weight: 700;">🎬 Netflix Teleparty + Video call</li>
+            <li style="background: #fff9fb; margin: 10px 0; padding: 15px; border-radius: 10px; border-left: 5px solid #ff4d85; font-weight: 700;">🥗 Cook the same food and enjoy it together</li>
+            <li style="background: #fff9fb; margin: 10px 0; padding: 15px; border-radius: 10px; border-left: 5px solid #ff4d85; font-weight: 700;">🌙 Late night talks till we sleep</li>
+            <li style="background: #fff9fb; margin: 10px 0; padding: 15px; border-radius: 10px; border-left: 5px solid #ff4d85; font-weight: 700;">🤔 Guessing the name of all the restaurant and movies we have watched</li>
+        </ul>
+    </div>
+
+
+    <div class="container">
+        <h2>Our Favorite Memories 📸</h2>
+        <p>Click the gifts to reveal! 🎁</p>
+        <div class="memory-grid">
+            <div class="card" onclick="revealMemory(this)">
+                <span style="font-size: 3rem;">🎁</span>
+                <img src="momo1.jpeg">
+                <p>Forever mine🫶🏻</p>
+            </div>
+            <div class="card" onclick="revealMemory(this)">
+                <span style="font-size: 3rem;">🎁</span>
+                <img src="momo2.jpeg">
+                <p>That smile >>> everything</p>
+            </div>
+            <div class="card" onclick="revealMemory(this)">
+                <span style="font-size: 3rem;">🎁</span>
+                <img src="momo3.jpeg">
+                <p>My cutu doing her favourite thing😋</p>
+            </div>
+            <div class="card" onclick="revealMemory(this)">
+                <span style="font-size: 3rem;">🎁</span>
+                <img src="momo4.jpeg">
+                <p>Park city funnnn🥰</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Things I Love About You 💖</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">Your smile makes my entire day better</div>
+            <div class="reason-card">You understand my weird humor</div>
+            <div class="reason-card">Your voice > any song</div>
+            <div class="reason-card">You cheer me up when I feel low</div>
+            <div class="reason-card">You understand my mood swings</div>
+            <div class="reason-card">You care for me so muchhhh</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Secret Surprises 🤫</h2>
+        <button onclick="alert('We are NOT FIGHTING TODAY!!!😂😂😂')">Surprise #1 🌟</button>
+        <button onclick="alert('You are getting a tasty treat today 😋')">Surprise #2 🌟</button>
+        <button onclick="alert('You have successfully renewed your subscription for throwing tantrums at me!!😌')">Surprise #3 🌟</button>
+
+        <div class="footer-note">
+            <p>Made with love + mehnat by your paglu boyfriend 🐒</p>
+            <p style="font-style: italic; font-size: 0.8rem;">P.S. Husn jana ki tareef mumkin nahi!!! 💖</p>
+        </div>
+    </div>
+
+    <script>
+        let yesScale = 1;
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            noBtn.style.position = 'absolute';
+            const x = Math.random() * 240 - 120;
+            const y = Math.random() * 240 - 120;
+            noBtn.style.left = `calc(50% + ${x}px)`;
+            noBtn.style.top = `calc(50% + ${y}px)`;
+        }
+
+        function sayYes() {
+            document.getElementById('initial-buttons').classList.add('hidden');
+            document.getElementById('yes-response').classList.remove('hidden');
+            const title = document.getElementById('main-title');
+            title.innerHTML = '🎉';
+            title.style.fontSize = '5rem';
+            document.getElementById('main-subtitle').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('yes-response').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+
+        function tooLate() {
+            document.getElementById('yes-response').classList.add('hidden');
+            document.getElementById('too-late-response').classList.remove('hidden');
+        }
+
+        function scrollToNext() {
+            document.getElementById('dates-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function revealMemory(cardElement) {
+            if (cardElement.dataset.revealed === "true") return;
+            cardElement.dataset.revealed = "true";
+            const emoji = cardElement.querySelector('span');
+            const img = cardElement.querySelector('img');
+            const text = cardElement.querySelector('p');
+            emoji.style.display = 'none';
+            img.style.display = 'block';
+            if (text) text.style.display = 'block';
+            setTimeout(() => {
+                img.style.opacity = '1';
+                if (text) text.style.opacity = '1';
+            }, 50);
+        }
+
+        window.addEventListener("scroll", () => {
+            if (Math.random() > 0.7) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = '💘';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = (window.scrollY + window.innerHeight - 30) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2500);
+            }
+        });
+
+/* ENVELOPE */
+function openEnvelope(){
+document.getElementById('env').classList.toggle('open');
+}
+
+/* HEARTS EVERY 3 SECONDS */
+const hearts=["💘","💖","💞","💝","😘"];
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="floating-heart";
+heart.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+},3000);
+
+    </script>
+</body>
+</html>
